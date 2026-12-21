@@ -1,0 +1,372 @@
+// =====================================================================
+// Trouve ton artisan — styles (Sass + Bootstrap), conçus « mobile first » :
+// les règles de base visent le téléphone, les @media élargissent ensuite.
+// =====================================================================
+
+// ---------- 1. Police Graphik (charte de la Région) ----------
+@each $poids in 400, 500, 600, 700 {
+  @font-face {
+    font-family: 'Graphik';
+    src: url('/fonts/graphik-#{$poids}.woff2') format('woff2');
+    font-weight: $poids;
+    font-style: normal;
+    font-display: swap; // le texte reste lisible pendant le chargement
+  }
+}
+
+// ---------- 2. Palette de la charte graphique ----------
+$tta-clair: #f1f8fc;   // fonds
+$tta-bleu: #0074c7;    // liens, boutons, étoiles (contraste 4,86:1 sur blanc)
+$tta-marine: #00497c;  // header, footer, titres
+$tta-ardoise: #384050; // texte (contraste 10,4:1)
+$tta-rouge: #cd2c2e;   // erreurs
+$tta-vert: #82b864;    // décoration uniquement (contraste insuffisant pour du texte)
+
+// ---------- 3. Personnalisation de Bootstrap ----------
+$primary: $tta-bleu;
+$secondary: $tta-marine;
+$danger: $tta-rouge;
+$success: $tta-vert;
+$light: $tta-clair;
+$dark: $tta-ardoise;
+$body-color: $tta-ardoise;
+$font-family-sans-serif: 'Graphik', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+$headings-font-weight: 600;
+$headings-color: $tta-marine;
+$link-color: $tta-bleu;
+$border-radius: 0.5rem;
+$enable-shadows: false;
+
+// Import « à la carte » : seuls les modules utilisés (fichier CSS plus léger)
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/images';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/forms/labels';
+@import 'bootstrap/scss/forms/form-text';
+@import 'bootstrap/scss/forms/form-control';
+@import 'bootstrap/scss/forms/input-group';
+@import 'bootstrap/scss/forms/validation';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/breadcrumb';
+@import 'bootstrap/scss/spinners';
+@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/utilities/api';
+
+// ---------- 4. Accessibilité ----------
+// Contour de focus très visible pour la navigation au clavier (WCAG 2.4.7)
+:focus-visible {
+  outline: 3px solid $tta-bleu;
+  outline-offset: 2px;
+}
+
+// Lien d'évitement : invisible jusqu'à ce qu'il reçoive le focus clavier
+.lien-evitement {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  background: $white;
+  color: $tta-marine;
+  font-weight: 600;
+  border-radius: $border-radius;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+// Respect du réglage « réduire les animations » du système
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $white;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+
+  // Le focus est placé sur <main> à chaque changement de page : pas de contour inutile
+  &:focus {
+    outline: none;
+  }
+}
+
+// ---------- 5. Header ----------
+.entete {
+  background: $white;
+  border-bottom: 4px solid $tta-bleu;
+
+  &__logo img {
+    width: 200px;
+    height: auto;
+
+    @include media-breakpoint-up(md) {
+      width: 260px;
+    }
+  }
+
+  &__burger {
+    border: 2px solid $tta-marine;
+    background: transparent;
+    color: $tta-marine;
+    border-radius: $border-radius;
+    padding: 0.4rem 0.65rem;
+    line-height: 1;
+  }
+
+  &__menu {
+    background: $tta-marine;
+  }
+
+  &__lien {
+    display: block;
+    padding: 0.85rem 1rem;
+    color: $white;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid rgba($white, 0.15);
+
+    &:hover,
+    &.active {
+      background: $tta-bleu;
+      color: $white;
+    }
+
+    @include media-breakpoint-up(lg) {
+      border-bottom: 0;
+      padding: 1rem 1.25rem;
+    }
+  }
+}
+
+.recherche {
+  width: 100%;
+
+  @include media-breakpoint-up(lg) {
+    width: 360px;
+  }
+
+  .form-control {
+    border: 2px solid $tta-ardoise;
+  }
+}
+
+// ---------- 6. Sections et cartes ----------
+.bandeau {
+  background: $tta-clair;
+  padding: 2rem 0;
+
+  @include media-breakpoint-up(md) {
+    padding: 3rem 0;
+  }
+}
+
+.etapes {
+  counter-reset: etape;
+  list-style: none;
+  padding: 0;
+
+  &__item {
+    position: relative;
+    background: $white;
+    border-left: 6px solid $tta-vert;
+    border-radius: $border-radius;
+    padding: 1rem 1rem 1rem 4.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba($tta-ardoise, 0.08);
+    height: calc(100% - 1rem);
+  }
+
+  &__numero {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: $tta-marine;
+    color: $white;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+}
+
+.carte-artisan {
+  position: relative;
+  height: 100%;
+  border: 1px solid rgba($tta-ardoise, 0.15);
+  border-radius: $border-radius;
+  background: $white;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba($tta-ardoise, 0.15);
+  }
+
+  &__image {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: $border-radius;
+    background: $tta-clair;
+  }
+
+  &__nom {
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+
+  // Le lien couvre toute la carte (« carte cliquable » demandée par le brief)
+  &__lien {
+    color: $tta-marine;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 3px solid $tta-bleu;
+        outline-offset: 2px;
+        border-radius: $border-radius;
+      }
+    }
+  }
+}
+
+.etoiles {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  color: $tta-bleu;
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  &__valeur {
+    margin-left: 0.35rem;
+    color: $tta-ardoise;
+    font-weight: 600;
+  }
+}
+
+.badge-specialite {
+  display: inline-block;
+  background: $tta-clair;
+  color: $tta-marine;
+  font-weight: 500;
+  border-radius: 2rem;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+// ---------- 7. Fiche artisan ----------
+.fiche {
+  &__image {
+    width: 100%;
+    max-width: 160px;
+
+    @include media-breakpoint-up(md) {
+      max-width: 260px;
+    }
+
+    aspect-ratio: 1;
+    border-radius: $border-radius;
+    background: $tta-clair;
+  }
+}
+
+.formulaire {
+  background: $tta-clair;
+  border-radius: $border-radius;
+  padding: 1.25rem;
+
+  @include media-breakpoint-up(md) {
+    padding: 2rem;
+  }
+
+  .form-control {
+    border: 2px solid rgba($tta-ardoise, 0.5);
+  }
+
+  // Champ piège pour les robots : hors écran, ignoré par les lecteurs d'écran
+  .piege {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+.message-statut {
+  border-radius: $border-radius;
+  padding: 0.85rem 1rem;
+  border-left: 6px solid;
+  background: $white;
+
+  &--succes {
+    border-color: $tta-vert;
+  }
+
+  &--erreur {
+    border-color: $tta-rouge;
+    color: $tta-rouge;
+  }
+}
+
+// ---------- 8. Footer ----------
+.pied {
+  background: $tta-marine;
+  color: $white;
+
+  a {
+    color: $white;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: $tta-clair;
+    }
+  }
+
+  &__titre {
+    color: $white;
+    font-size: 1.1rem;
+  }
+
+  address {
+    font-style: normal;
+  }
+}
