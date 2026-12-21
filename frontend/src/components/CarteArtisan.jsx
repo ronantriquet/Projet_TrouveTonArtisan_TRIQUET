@@ -24,7 +24,7 @@ export default function CarteArtisan({ artisan, niveauTitre: Titre = 'h3' }) {
             {artisan.nom}
           </Link>
         </Titre>
-        <Etoiles note={artisan.note} idUnique={`carte-${artisan.id_artisan}`} />
+        <Etoiles note={artisan.note} />
         <p className="mb-1 mt-2">
           <span className="visually-hidden">Spécialité : </span>
           <span className="badge-specialite">{artisan.specialite.nom}</span>

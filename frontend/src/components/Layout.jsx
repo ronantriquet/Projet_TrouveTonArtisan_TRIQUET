@@ -24,7 +24,7 @@ export default function Layout() {
 
   return (
     <>
-      <a href="#contenu" className="lien-evitement">Aller au contenu</a>
+      <a href="#contenu" className="lien-evitement visually-hidden-focusable">Aller au contenu</a>
       <Header />
       <main id="contenu" ref={contenu} tabIndex={-1}>
         <Outlet />

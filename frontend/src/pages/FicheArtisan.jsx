@@ -60,7 +60,7 @@ export default function FicheArtisan() {
 
             <div className="col-md-8 col-lg-9">
               <h1 className="mb-2">{artisan.nom}</h1>
-              <Etoiles note={artisan.note} idUnique="fiche" />
+              <Etoiles note={artisan.note} />
               <dl className="row mt-3 mb-0">
                 <dt className="col-sm-3">Spécialité</dt>
                 <dd className="col-sm-9"><span className="badge-specialite">{artisan.specialite.nom}</span></dd>
