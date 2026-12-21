@@ -1,11 +1,19 @@
 /**
  * Point d'entrée : charge la configuration, vérifie la base, démarre le serveur.
  */
-import 'dotenv/config';
-import app from './app.js';
-import { sequelize } from './models/index.js';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
 
+// Le fichier .env est toujours lu dans backend/, quel que soit le dossier de lancement
+dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../.env'), quiet: true });
+
+const { default: app } = await import('./app.js');
+const { sequelize } = await import('./models/index.js');
+
+// Alwaysdata fournit l'adresse et le port d'écoute dans IP et PORT
 const PORT = Number(process.env.PORT) || 3000;
+const IP = process.env.IP || '0.0.0.0';
 
 try {
   await sequelize.authenticate();
@@ -15,6 +23,6 @@ try {
   process.exit(1);
 }
 
-app.listen(PORT, () => {
-  console.log(`Serveur démarré sur http://localhost:${PORT}`);
+app.listen(PORT, IP, () => {
+  console.log(`Serveur démarré sur http://${IP === '0.0.0.0' ? 'localhost' : IP}:${PORT}`);
 });
