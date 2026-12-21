@@ -29,7 +29,18 @@
 - **Constat** : la bibliothèque `mysql2` refuse par défaut de récupérer la clé publique du serveur sur une connexion non chiffrée, car un attaquant placé sur le réseau pourrait la remplacer et intercepter le mot de passe.
 - **Choix** : cette récupération n'est autorisée que par l'option explicite `DB_LOCAL_AUTH=true`, réservée à une base installée sur le même ordinateur ; en ligne, la connexion utilise TLS (`DB_SSL=true`) quand l'hébergeur le permet.
 
-### 4. Injections et XSS testées manuellement
+### 4. Paquet `dottie` déprécié (dépendance de Sequelize)
+
+- **Détection** : avertissement `npm warn deprecated dottie@2.0.7` lors de l'installation sur le serveur.
+- **Analyse** : ce n'est pas une faille connue (`npm audit` : 0 vulnérabilité) ; le paquet n'est simplement plus maintenu, ce qui l'empêchera de recevoir des correctifs à l'avenir.
+- **Action** : surveillance. Il sera remplacé lors du passage à une future version de Sequelize qui ne l'utilise plus.
+
+### 5. Exposition d'un secret pendant la mise en ligne
+
+- **Constat** : le mot de passe de l'utilisateur MySQL de l'API est apparu sur une capture d'écran partagée pendant la configuration.
+- **Correction** : mot de passe changé immédiatement dans l'administration et dans `backend/.env`, puis site redémarré. Les secrets sont désormais saisis de façon masquée dans le terminal (`read -s`).
+
+### 6. Injections et XSS testées manuellement
 
 - Recherche `' OR 1=1 --` → aucun résultat, pas d'erreur SQL.
 - Objet contenant `\r\nBcc: pirate@x.com` → retours à la ligne supprimés, aucun destinataire ajouté.

@@ -2,9 +2,11 @@
 
 Plateforme de la **Région Auvergne-Rhône-Alpes** qui permet aux particuliers de trouver un artisan de la région et de le contacter via un formulaire.
 
+**Site en ligne : https://trouvetonartisancef.alwaysdata.net**
+
 - **Front-end** : React 19, Bootstrap 5, Sass (Vite), conçu *mobile first* et conforme WCAG 2.1 AA
 - **API** : Node.js, Express 5, Sequelize, MySQL
-- **Hébergement** : Alwaysdata (site, API, base de données et e-mails)
+- **Hébergement** : Alwaysdata (site, API, base MariaDB et e-mails)
 
 ## Sommaire
 
