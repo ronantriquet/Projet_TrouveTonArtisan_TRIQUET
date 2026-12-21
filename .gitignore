@@ -1,0 +1,10 @@
+# Dépendances
+node_modules/
+# Variables d'environnement (secrets : jamais sur GitHub)
+.env
+.env.*
+!.env.example
+# Builds et journaux
+frontend/dist/
+*.log
+.DS_Store
